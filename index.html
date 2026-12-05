@@ -9,26 +9,52 @@
      Every visual still comes from plain HTML; if css is disabled the
      page renders exactly as a fixed 760px plain-HTML page. */
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; padding: 1em 1.25em; }
+  body { margin: 0; padding: 0; }
   h1 { margin: 0 0 0.35em; }
   table { width: 100%; max-width: 760px; margin: 0 auto; }
   img { max-width: 100%; height: auto; }
-  td { overflow-wrap: anywhere; }
+  td { overflow-wrap: anywhere; padding: 1em 1.25em; }
+
+  /* header bar, copied from _layouts/default.html so homepage and blog match */
+  .site-header { position: relative; background: #fff; padding: 0.5em 0; }
+  .site-header-inner {
+    max-width: 760px; margin: 0 auto; padding: 0 1.25em;
+    box-sizing: border-box;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .site-header h1 { margin: 0; font-size: 2em; }
+  .site-header h1 a { text-decoration: none; color: inherit; }
+  .navbar { display: flex; gap: 12px; }
+  .navbar a {
+    font-weight: bold; padding: 0 0 3px; line-height: 1;
+    text-decoration: none; color: inherit;
+    border-radius: 0;
+    font-size: 0.95em;
+  }
+  .navbar a:hover { background: #1d4ed8; color: #fff; }
+
   .portrait { float: left; width: 210px; max-width: 100%; margin: 0 1.1em 0.5em 0; }
   .portrait img { display: block; width: 100%; height: auto; }
   .caption { font-size: 0.78em; line-height: 1.35; margin: 0.4em 0 0; }
   @media (max-width: 560px) {
     .portrait { float: none; margin: 0 0 0.9em 0; }
+    .site-header-inner { flex-direction: column; gap: 0.3em; }
   }
 </style>
 </head>
 <body>
 
+<div class="site-header">
+  <div class="site-header-inner">
+    <h1><a href="/">Giulio Golinelli &mdash; giuliocsr</a></h1>
+    <nav class="navbar">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+  </div>
+</div>
+
 <table align="center" width="760"><tr><td>
-
-<h1>Giulio Golinelli &mdash; <a href="https://github.com/giuliocsr">giuliocsr</a></h1>
-
-<p><a href="/blog/"><b>Blog</b></a></p>
 
 <div class="portrait">
 <img src="assets/profile.jpg" width="210" height="210"
